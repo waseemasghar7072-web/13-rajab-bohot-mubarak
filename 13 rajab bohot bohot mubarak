@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>13 Rajab Mubarak | Mola Ali A.S</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="13 Rajab Wiladat e Mola Amir-ul-Momineen Ali A.S Mubarak">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#063322,#000);
+    color:#fff;
+    text-align:center;
+}
+.container{
+    padding:20px;
+}
+.card{
+    background: rgba(0,0,0,0.65);
+    border-radius:20px;
+    padding:20px;
+    max-width:420px;
+    margin:auto;
+    box-shadow:0 0 25px goldenrod;
+}
+h1{ color:gold; font-size:24px; }
+h2{ font-size:18px; margin-top:8px; }
+
+input{
+    width:92%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:10px;
+    border:none;
+}
+
+button{
+    padding:12px 22px;
+    margin:10px;
+    border:none;
+    border-radius:25px;
+    background:gold;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.share-btn{
+    background:#25D366;
+    color:#fff;
+}
+
+img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:4px solid gold;
+    object-fit:cover;
+    margin-top:10px;
+}
+
+.footer{
+    font-size:12px;
+    margin-top:15px;
+    opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="card">
+
+<h1>✨ 13 Rajab Mubarak ✨</h1>
+<h2>Wiladat e Mola Amir-ul-Momineen Ali (A.S)</h2>
+
+<img id="userImage" style="display:none">
+<h2 id="userName"></h2>
+
+<p>
+Mola Ali (A.S) ke roza-e-wiladat par  
+dil se mubarakbad aur barkat bhari duaein 🤍
+</p>
+
+<input type="text" id="nameInput" placeholder="Apna Naam Likhiye">
+<input type="file" id="imageInput" accept="image/*">
+
+<button onclick="generateGreeting()">Greeting Banaye</button>
+<br>
+<button class="share-btn" onclick="sharePage()">WhatsApp Par Share Kare</button>
+
+<!-- 🔥 ADSTERA AD UNIT (Aapka) -->
+<div style="margin-top:15px;">
+<script>
+atOptions = {
+  'key' : 'db69af730cba6c3abcf7d1279d87dbf1',
+  'format' : 'iframe',
+  'height' : 50,
+  'width' : 320,
+  'params' : {}
+};
+</script>
+<script src="https://www.highperformanceformat.com/db69af730cba6c3abcf7d1279d87dbf1/invoke.js"></script>
+</div>
+<!-- 🔥 ADSTERA END -->
+
+<div class="footer">
+Ya Ali (A.S) 🤍 | Made with Love
+</div>
+
+</div>
+</div>
+
+<script>
+function generateGreeting(){
+  const name = document.getElementById("nameInput").value;
+  const img = document.getElementById("imageInput").files[0];
+
+  if(name){
+    document.getElementById("userName").innerText = "From: " + name;
+    localStorage.setItem("username", name);
+  }
+
+  if(img){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      document.getElementById("userImage").src = e.target.result;
+      document.getElementById("userImage").style.display = "block";
+      localStorage.setItem("userimage", e.target.result);
+    }
+    reader.readAsDataURL(img);
+  }
+}
+
+function loadData(){
+  const name = localStorage.getItem("username");
+  const img = localStorage.getItem("userimage");
+
+  if(name){
+    document.getElementById("userName").innerText = "From: " + name;
+  }
+  if(img){
+    document.getElementById("userImage").src = img;
+    document.getElementById("userImage").style.display = "block";
+  }
+}
+
+function sharePage(){
+  const text =
+"✨ 13 Rajab Mubarak ✨\n" +
+"Wiladat e Mola Ali (A.S)\n" +
+"Apna naam aur photo laga kar dekhiye 🤍\n👇\n";
+  window.open("https://wa.me/?text=" + encodeURIComponent(text + location.href));
+}
+
+loadData();
+</script>
+
+</body>
+</html>
